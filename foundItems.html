@@ -1,0 +1,22 @@
+<div class="row">
+    <ul class="list-group" ng-if="foundCon.items && foundCon.items.length > 0">
+        <li class="list-group-item" ng-repeat="item in foundCon.items">
+            <div class="row">
+                <div class="col-xs-7">
+                    <h4>{{ item.name }} 
+                        <small class="text-muted">({{ item.short_name }})</small>
+                        <span class="label label-success">${{ item.price_large }}</span>
+                    </h4>
+                    <p> {{ item.description }}</p>
+                </div>
+                <div class="col-xs-5 text-right">
+                    <button class="btn btn-danger " ng-click="foundCon.onRemove({index: $index})">❌ Don't want this one! ❌</button>
+                </div>
+            </div>
+        </li>
+    </ul>
+
+    <div class="alert alert-warning" ng-if="foundCon.nothingFound()">
+        Nothing found
+    </div>
+</div>
